@@ -30,6 +30,8 @@ defaults:
 jobs:
   # Build job
   build:
+    outputs:
+      page_hashes: ${{ steps.snapshot.outputs.pages }}
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.141.0
@@ -60,6 +62,9 @@ jobs:
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Fingerprint sitemap pages
+        id: snapshot
+        run: echo "pages=$(python3 .github/scripts/indexnow.py snapshot)" >> "$GITHUB_OUTPUT"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -76,3 +81,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Notify IndexNow of published changes
+        env:
+          PAGE_HASHES: ${{ needs.build.outputs.page_hashes }}
+          INDEXNOW_KEY: 7cc1988cfda24e18ad40da4f41044bbf
+        run: python3 .github/scripts/indexnow.py submit
+      - uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
