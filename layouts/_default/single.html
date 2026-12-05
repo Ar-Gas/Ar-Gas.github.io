@@ -1,6 +1,11 @@
 {{ define "main" }}
 <article class="main-article"><header class="intro"><div class="meta">{{ with .CurrentSection }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }} <b>/</b> {{ .Date.Format "2006.01.02" }}{{ with .Params.author }} <b>/</b> <span>作者：{{ . }}</span>{{ end }}</div>
 <h1>{{ .Title }}</h1>{{ with .GetTerms "categories" }}<div class="filters">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}</header>
+{{ with .Params.coverSource }}
+  {{ $source := . }}{{ with $.Resources.GetMatch $.Params.image }}
+  <figure class="post-cover"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.coverAlt }}"><figcaption>封面来自 <a href="{{ $source }}">Dorian Todd 的 Sesame Robot 项目</a></figcaption></figure>
+  {{ end }}
+{{ end }}
 <div class="reading">{{ if findRE "<li>" .TableOfContents }}<aside><details open><summary>本页目录</summary>{{ .TableOfContents }}</details></aside>{{ end }}<div class="prose">{{ .Content }}</div></div>
 {{ if eq .Section "post" }}<div class="after"><a href="{{ "post/" | relURL }}">← 返回文章</a><small>{{ site.Params.article.license.default }}</small></div>{{ partial "comments/include" . }}{{ end }}</article>
 {{ if .Params.math }}{{ partial "article/components/math.html" . }}{{ end }}

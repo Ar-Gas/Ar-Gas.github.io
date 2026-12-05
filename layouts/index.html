@@ -1,12 +1,13 @@
 {{ define "main" }}
 <section class="intro"><h1>Ar-Gas 的博客<span>.</span></h1><p>记录计算机网络、系统开发，以及学习中的思考。</p></section>
-{{ with site.GetPage "/post/CS144note" }}
+{{ range first 1 (where (where site.RegularPages "Section" "post") "Params.featured" true).ByDate.Reverse }}
 <a class="feature" href="{{ .RelPermalink }}">
-  <div class="feature-copy"><div class="meta"><i></i>精选文章 <b>/</b> 计算机实验</div>
-  <h2>CS144<br>计算机网络笔记</h2>
-  <p>从字节流到 TCP 连接，记录 Lab 0–4 的实现与调试。</p>
-  <span class="cta">阅读笔记 <b>↗</b></span></div>
-  <div class="blueprint" aria-hidden="true"><div class="plate"><span>TCP / IP</span><span>FIG. 01</span></div><div class="stack"><span>Application</span><span>Transport</span><span>Internet</span><span>Link</span></div><div class="plate"><span>PROTOCOL STACK</span><span>CS144</span></div></div>
+  <div class="feature-copy"><div class="meta"><i></i>精选文章 <b>/</b> {{ delimit .Params.categories " / " }}</div>
+    <h2>{{ .Params.featureTitle | default .Title }}</h2>
+    <p>{{ .Description }}</p>
+    <span class="cta">阅读文章 <b>↗</b></span>
+  </div>
+  {{ $alt := .Params.coverAlt }}{{ with .Resources.GetMatch .Params.image }}<img class="feature-photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}">{{ end }}
 </a>{{ end }}
 <section><div class="section-head"><h2>近期文章</h2><a href="{{ "post/" | relURL }}">全部文章 →</a></div>
 {{ partial "entry-list.html" (first 4 (where site.RegularPages "Section" "post").ByDate.Reverse) }}</section>

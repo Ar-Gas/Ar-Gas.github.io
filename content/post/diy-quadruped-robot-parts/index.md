@@ -2,6 +2,12 @@
 title: "从零 DIY 一只桌面简易四足机器狗（一）：找资料、搞懂元件区别与采购避坑"
 date: 2026-12-05T00:00:00+08:00
 author: 亚码社
+featured: true
+featureTitle: 从零 DIY 一只桌面四足机器狗
+description: 从 Sesame 开源方案出发，比较主控板、舵机与供电方式，列出第一阶段的采购清单。
+image: sesame-cover.gif
+coverAlt: Sesame 桌面四足机器狗
+coverSource: https://github.com/dorianborian/sesame-robot
 categories: [机器人]
 slug: diy-quadruped-robot-parts
 ---
