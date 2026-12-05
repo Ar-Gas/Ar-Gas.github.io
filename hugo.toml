@@ -1,7 +1,7 @@
 baseurl = "https://ar-gas.github.io/"
 defaultContentLanguage = "zh"
 languageCode = "zh"
-title = "Ar-Gas'blog"
+title = "亚码社"
 theme = "hugo-theme-stack"
 
 [services]
@@ -20,7 +20,7 @@ local = true
 src = "static/img/avatar.png"
 
 [params.author]
-name = "Ar-Gas"
+name = "亚码社"
 email = "2934060590@qq.com"
 
 [[social]]
