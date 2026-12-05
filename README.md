@@ -2,7 +2,7 @@
   <a href="https://ar-gas.github.io/"><img src="https://ar-gas.github.io/img/yamashe.png" width="80" height="80" alt="亚码社"></a>
 </p>
 
-<h1 align="center">Ar-Gas 的博客</h1>
+<h1 align="center">亚码社的博客</h1>
 
 <p align="center">写计算机网络实验，也写大学里的观察和思考。</p>
 
@@ -32,8 +32,8 @@
 安装 Hugo Extended 后，克隆源码并启动预览。命令会同时取回 Stack 主题子模块。
 
 ```sh
-git clone --branch master --recurse-submodules https://github.com/Ar-Gas/Ar-Gas.github.io.git
-cd Ar-Gas.github.io
+git clone --branch master --recurse-submodules https://github.com/Ar-Gas/Ar-Gas.github.io.git blog
+cd blog
 hugo server
 ```
 
