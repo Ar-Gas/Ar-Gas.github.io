@@ -6,7 +6,15 @@
   <figure class="post-cover"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.coverAlt }}"><figcaption>封面来自 <a href="{{ $source }}">Dorian Todd 的 Sesame Robot 项目</a></figcaption></figure>
   {{ end }}
 {{ end }}
-<div class="reading">{{ if findRE "<li>" .TableOfContents }}<aside><details open><summary>本页目录</summary>{{ .TableOfContents }}</details></aside>{{ end }}<div class="prose">{{ .Content }}</div></div>
+<div class="reading">
+  {{ if findRE "<li>" .TableOfContents }}
+  <details class="article-toc">
+    <summary>本页目录</summary>
+    <div class="toc-body">{{ .TableOfContents }}</div>
+  </details>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+</div>
 {{ if eq .Section "post" }}<div class="after"><a href="{{ "post/" | relURL }}">← 返回文章</a><small>{{ site.Params.article.license.default }}</small></div>{{ partial "comments/include" . }}{{ end }}</article>
 {{ if .Params.math }}{{ partial "article/components/math.html" . }}{{ end }}
 {{ end }}

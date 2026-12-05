@@ -17,7 +17,7 @@ draft: false
 
 <!--more-->
 
-# lab0
+## lab0
 
 lab0主要是环境配置和热身，我这里使用的是Ubuntu20的系统，由于CS144先前的版本已经从Github删除，使用的是[Kangyupl的存档](https://gitee.com/kangyupl/sponge)，配置教程可以参考：[CS144 实验环境配置](https://doraemonzzz.com/2021/12/12/2021-12-12-CS144-%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/#%E8%B0%83%E8%AF%95)，编译也可以看[Doraemonzzz](https://doraemonzzz.com/tags/CS144/)的整理
 
@@ -245,9 +245,9 @@ size_t ByteStream::remaining_capacity() const { return _capacity - _buffer.size(
 
 
 
-# lab1
+## lab1
 
-## 配置
+### 配置
 
 其他lab同理
 
@@ -259,7 +259,7 @@ cd build
 make -j4 && make check_lab1
 ```
 
-## 实验结构
+### 实验结构
 
 这幅图完整的说明了CS144 这门实验的结构：
 
@@ -280,7 +280,7 @@ make -j4 && make check_lab1
 
 ![流重组器](https://raw.githubusercontent.com/Ar-Gas/Ar-Gas.github.io/main/photo/image-20211107124153476.png)
 
-## 环境配置
+### 环境配置
 
 ```bash
 git clone https://gitee.com/kangyupl/sponge
@@ -291,7 +291,7 @@ make format
 make -j4 && make check_lab1 
 ```
 
-## 接口
+### 接口
 
 ```c++
 // Construct a `StreamReassembler` that will store up to `capacity` bytes.
@@ -323,11 +323,11 @@ size_t unassembled_bytes() const;
 bool empty() const;
 ```
 
-## StreamReassembler实现
+### StreamReassembler实现
 
 自己写的过不了（，这里参考[@huangrt01](https://github.com/huangrt01/TCP-Lab/tree/master)
 
-### stream_reassembler.hh
+#### stream_reassembler.hh
 
 ```c++
 //! \brief type of unassembled elm
@@ -394,7 +394,7 @@ class StreamReassembler {
 #endif  // SPONGE_LIBSPONGE_STREAM_REASSEMBLER_HH
 ```
 
-### stream_reassembler.cc
+#### stream_reassembler.cc
 
 ```c++
 StreamReassembler::StreamReassembler(const size_t capacity) : _Unassembled(), _firstUnassembled(0),
@@ -518,9 +518,9 @@ size_t StreamReassembler::unassembled_bytes() const { return _nUnassembled; }
 bool StreamReassembler::empty() const { return _nUnassembled == 0; }
 ```
 
-# lab2
+## lab2
 
-## 序列号转换
+### 序列号转换
 
 WrappingInt32包装了一个无符号32位（循环序号）转无符号64位的方法，转换中用checkpoint做判断避免一对多
 
@@ -542,7 +542,7 @@ uint64_t unwrap(WrappingInt32 n, WrappingInt32 isn, uint64_t checkpoint) {
 }
 ```
 
-## TCPReceiver
+### TCPReceiver
 
 ![TCP报文结构](https://raw.githubusercontent.com/Ar-Gas/Ar-Gas.github.io/main/photo/图像9.png)
 
@@ -655,17 +655,17 @@ optional<WrappingInt32> TCPReceiver::ackno() const {
 size_t TCPReceiver::window_size() const { return stream_out().remaining_capacity(); }
 ```
 
-# lab3
+## lab3
 
-## TCPsender
+### TCPsender
 
 ![TCPsender](https://raw.githubusercontent.com/Ar-Gas/Ar-Gas.github.io/main/photo/eb8abd73-a0e0-4310-a59f-17b5505114f6.png)
 
-### 1.TCPSender 功能
+#### 1.TCPSender 功能
 
 TCP Sender 负责
 
-### 2. 如何检测丢包
+#### 2. 如何检测丢包
 
 TCP 使用**超时重传机制**。TCPSender 除了将原始数据流分解成众多 TCP 报文并发送以外，它还会追踪每个**已发送报文**（已被发送但还未被接收）的发送时间。如果某些**已发送报文**太久没有被接收方确认（即接收方接收到对应的 ackno），则该数据包必须**重传**。
 
@@ -701,7 +701,7 @@ TCP 的超时机制比较麻烦，这是因为超时机制直接影响到应用�
   - 如果发送方存在尚未完成的数据，则重新启动重传定时器
   - 将**连续重传计数**清零。
 
-### 代码
+#### 代码
 
 tcp_sender.h
 
@@ -1078,9 +1078,9 @@ void TCPSender::send_non_empty_segment(TCPSegment &seg) {
 
 
 
-# lab4
+## lab4
 
-## 示意图
+### 示意图
 
 ![img](https://github.com/Doraemonzzz/md-photo/blob/master/CS144/Lab/Lab4/6.jpg?raw=true)
 
@@ -1098,7 +1098,7 @@ void TCPSender::send_non_empty_segment(TCPSegment &seg) {
 
 
 
-# 参考资料
+## 参考资料
 
 [1].[译\] RFC 1180：朴素 TCP/IP 教程（1991）](http://arthurchiao.art/blog/rfc1180-a-tcp-ip-tutorial-zh/)
 
