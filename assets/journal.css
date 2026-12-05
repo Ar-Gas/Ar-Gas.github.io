@@ -71,9 +71,32 @@ main{min-height:65vh}.intro{padding:clamp(38px,5vw,70px) 0 34px}.intro h1,.featu
   }
   .article-toc.is-closed #article-outline { position: absolute; pointer-events: none; }
 }
-@media (max-width: 899px) {
-  .article-toc { margin: 1.25rem auto; max-width: 46rem; }
-  .article-toc.is-closed #article-outline { display: none; }
+.mobile-outline-trigger { display: none; }
+#mobile-outline { border: 0; }
+@media screen and (max-width: 899px) {
+  .article-toc { display: none; }
+  .mobile-outline-trigger:not([hidden]) {
+    display: block; position: fixed; z-index: 3; left: 0;
+    bottom: calc(1rem + env(safe-area-inset-bottom)); min-height: 44px;
+    padding: .5rem .85rem; background: var(--paper); color: var(--ink);
+    border: 1px solid var(--line); border-left: 0; border-radius: 0 6px 6px 0;
+    font: inherit; cursor: pointer;
+  }
+  #mobile-outline {
+    position: fixed; inset: 0 auto 0 0; margin: 0;
+    width: min(83vw, 22rem); height: 100%; height: 100dvh;
+    max-height: none; max-width: none; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 1rem calc(1rem + env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink);
+  }
+  #mobile-outline::backdrop { background: rgb(25 25 25 / 30%); }
+  html:has(#mobile-outline[open]) { overflow: hidden; }
+  .drawer-tools { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+    padding-top: env(safe-area-inset-top); background: var(--paper); border-bottom: 1px solid var(--line); }
+  .drawer-tools button { min-height: 44px; padding-inline: .65em; background: none; border: 0; color: var(--blue); font: inherit; }
+  #mobile-outline ul { list-style: none; margin: 0; padding: 0; }
+  #mobile-outline ul ul { padding-left: .85em; }
+  #mobile-outline nav a { display: block; padding: .45em 0; overflow-wrap: anywhere; }
+  #mobile-outline a[aria-current] { color: var(--blue); font-weight: 650; }
   .mobile-start {
     display: block; width: fit-content; margin-left: auto; position: sticky; top: .25rem;
     z-index: 1; background: var(--paper); color: var(--blue); font-size: 13px; padding: .3em .5em;
@@ -99,4 +122,9 @@ main{min-height:65vh}.intro{padding:clamp(38px,5vw,70px) 0 34px}.intro h1,.featu
     .article-toc li { transition: opacity 140ms ease, display 140ms allow-discrete; }
     .article-toc li[hidden] { opacity: 0; }
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-outline[open] { animation: outline-slide-in 180ms ease-out; }
+  @keyframes outline-slide-in { from { transform: translateX(-100%); } to { transform: none; } }
 }

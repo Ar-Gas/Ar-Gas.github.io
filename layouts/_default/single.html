@@ -10,6 +10,11 @@
   <a class="outline-start" href="#article-start">↑ 回到开始</a>
   <div id="article-outline">{{ .TableOfContents }}</div>
 </aside>
+<button class="mobile-outline-trigger" type="button" aria-haspopup="dialog" aria-controls="mobile-outline" aria-expanded="false" hidden>☰&nbsp; 目录</button>
+<dialog id="mobile-outline" aria-labelledby="mobile-outline-title">
+  <div class="drawer-tools"><strong id="mobile-outline-title">本页目录</strong><button type="button" autofocus>关闭</button></div>
+  <a class="outline-start" href="#article-start">↑ 回到开始</a>
+</dialog>
 {{ with resources.Get "article-toc.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
 {{ end }}
 <article class="main-article"><header class="intro"><div class="meta">{{ with .CurrentSection }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }} <b>/</b> {{ .Date.Format "2006.01.02" }}{{ if eq .Section "post" }} <b>/</b> <span>{{ if in (.Params.categories | default slice) "转载" }}转载{{ else }}作者{{ end }}：{{ .Params.author | default site.Params.author.name }}</span>{{ else }}{{ with .Params.author }} <b>/</b> <span>作者：{{ . }}</span>{{ end }}{{ end }}</div>

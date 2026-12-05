@@ -8,6 +8,45 @@ const sections = [...panel.querySelectorAll('a[href^="#"]')].map(link => ({
   heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
 })).filter(section => section.heading);
 
+const mobile = matchMedia('(max-width: 899px)');
+const drawer = document.querySelector('#mobile-outline');
+const trigger = document.querySelector('.mobile-outline-trigger');
+
+function syncLayout() {
+  if (mobile.matches) {
+    drawer.append(panel);
+    panel.inert = false;
+  } else {
+    if (drawer.open) drawer.close();
+    outline.append(panel);
+    panel.inert = outline.classList.contains('is-closed');
+  }
+  previous = -2;
+  update();
+}
+
+trigger.hidden = false;
+trigger.addEventListener('click', () => {
+  drawer.showModal();
+  trigger.setAttribute('aria-expanded', 'true');
+});
+drawer.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+drawer.querySelector('button').addEventListener('click', () => drawer.close());
+drawer.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) {
+    drawer.close();
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (target) {
+      target.setAttribute('tabindex', '-1');
+      target.focus({preventScroll: true});
+    }
+  } else if (event.target === drawer && event.clientX >= drawer.getBoundingClientRect().right) {
+    drawer.close();
+  }
+});
+mobile.addEventListener('change', syncLayout);
+
 toggle.hidden = false;
 toggle.addEventListener('click', () => {
   const closed = outline.classList.toggle('is-closed');
@@ -33,19 +72,15 @@ function update() {
   if (body.getBoundingClientRect().bottom <= line) active = sections.length;
   if (active === previous) return;
   previous = active;
-  const before = body.getBoundingClientRect().top;
   const current = sections[active]?.item;
   for (const [i, section] of sections.entries()) {
     // Keep parent labels while the reader is inside one of their subsections.
-    section.item.hidden = i < active && !(current && section.item.contains(current));
+    section.item.hidden = !mobile.matches && i < active && !(current && section.item.contains(current));
     if (i === active) section.link.setAttribute('aria-current', 'location');
     else section.link.removeAttribute('aria-current');
   }
   resizeOutline();
-  if (matchMedia('(max-width: 899px)').matches && before < line) {
-    const shift = body.getBoundingClientRect().top - before;
-    if (shift) window.scrollBy({top: shift, behavior: 'instant'});
-  }
+
 }
 
 let pending = false;
@@ -61,4 +96,4 @@ geometry.observe(outline);
 window.addEventListener('resize', () => { resizeOutline(); schedule(); });
 window.addEventListener('pageshow', schedule);
 resizeOutline();
-update();
+syncLayout();
