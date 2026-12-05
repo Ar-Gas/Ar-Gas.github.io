@@ -1,0 +1,27 @@
+{{- $pages := where .RegularPages "Section" "in" (slice "post" "diary") -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Section" "in" (slice "post" "diary") -}}
+{{- end -}}
+{{- $pages = (where $pages "Params.hidden" "ne" true).ByDate.Reverse -}}
+{{- with site.Config.Services.RSS.Limit -}}
+  {{- if gt . 0 -}}{{- $pages = first . $pages -}}{{- end -}}
+{{- end -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Title }} · 更新订阅</description>
+    <language>{{ site.LanguageCode }}</language>
+    {{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>{{ end }}
+    {{ range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid>{{ .Permalink }}</guid>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ strings.Truncate 120 "…" (or .Description .Summary | plainify | htmlUnescape) }}</description>
+    </item>
+    {{ end }}
+  </channel>
+</rss>
