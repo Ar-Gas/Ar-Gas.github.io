@@ -1,5 +1,6 @@
 const rail = document.querySelector('.chapter-rail');
 const bar = document.querySelector('.chapter-bar');
+const sidebar = rail.closest('.article-sidebar');
 const menu = bar.querySelector('details');
 const links = [...rail.querySelectorAll('.chapters a')];
 const mobileLinks = [...bar.querySelectorAll('.chapters a')];
@@ -8,6 +9,9 @@ const position = bar.querySelector('.chapter-position');
 let current = -1;
 
 function updateChapter() {
+  const reading = headings[0] && headings[0].getBoundingClientRect().top <= 65;
+  bar.classList.toggle('is-reading', Boolean(reading));
+  if (!reading) menu.open = false;
   const threshold = bar.offsetHeight + 32;
   let next = 0;
   headings.forEach((heading, index) => {
@@ -51,10 +55,10 @@ document.addEventListener('keydown', event => {
   }
 });
 const geometry = new ResizeObserver(() => {
-  rail.style.setProperty('--rail-top', Math.min(16, innerHeight - rail.offsetHeight - 16) + 'px');
+  sidebar.style.setProperty('--rail-top', Math.min(16, innerHeight - sidebar.offsetHeight - 16) + 'px');
   schedule();
 });
-geometry.observe(rail);
+geometry.observe(sidebar);
 geometry.observe(document.querySelector('.main-article'));
 window.addEventListener('scroll', schedule, {passive: true});
 window.addEventListener('resize', schedule);

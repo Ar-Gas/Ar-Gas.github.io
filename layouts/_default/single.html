@@ -1,10 +1,22 @@
 {{ define "main" }}
 {{ $chapters := partial "outline-chapters.html" .Fragments.Headings }}
-<div id="article-start" class="article-layout{{ if $chapters }} with-chapters{{ end }}">
-{{ with $chapters }}
+<article id="article-start" class="article-layout{{ if $chapters }} with-chapters{{ end }}">
+<header class="intro article-heading">
+<h1>{{ .Title }}</h1>{{ with .GetTerms "categories" }}<div class="filters">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}</header>
+<aside class="article-sidebar">
+  <dl class="article-facts">
+    {{ if or (eq .Section "post") .Params.author }}
+      <div><dt>{{ if in (.Params.categories | default slice) "转载" }}转载{{ else }}作者{{ end }}</dt><dd>{{ .Params.author | default site.Params.author.name }}</dd></div>
+    {{ end }}
+    {{ if not .Date.IsZero }}<div><dt>发布日期</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></dd></div>{{ end }}
+  </dl>
+  {{ with $chapters }}
   <nav class="chapter-rail" aria-label="文章章节">
     <details open><summary>本文目录</summary>{{ partial "chapter-links.html" . }}</details>
   </nav>
+  {{ end }}
+</aside>
+{{ with $chapters }}
   <nav class="chapter-bar" aria-label="文章章节">
     <details><summary><span>目录</span><span class="chapter-position"></span></summary>
       <div class="chapter-menu">{{ partial "chapter-links.html" . }}</div>
@@ -12,8 +24,7 @@
   </nav>
   {{ with resources.Get "article-toc.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
 {{ end }}
-<article class="main-article"><header class="intro"><div class="meta">{{ with .CurrentSection }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }} <b>/</b> {{ .Date.Format "2006.01.02" }}{{ if eq .Section "post" }} <b>/</b> <span>{{ if in (.Params.categories | default slice) "转载" }}转载{{ else }}作者{{ end }}：{{ .Params.author | default site.Params.author.name }}</span>{{ else }}{{ with .Params.author }} <b>/</b> <span>作者：{{ . }}</span>{{ end }}{{ end }}</div>
-<h1>{{ .Title }}</h1>{{ with .GetTerms "categories" }}<div class="filters">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}</header>
+<div class="main-article">
 {{ with .Params.coverSource }}
   {{ $source := . }}{{ with $.Resources.GetMatch $.Params.image }}
   <figure class="post-cover"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.coverAlt }}"><figcaption>封面来自 <a href="{{ $source }}">Dorian Todd 的 Sesame Robot 项目</a></figcaption></figure>
@@ -22,7 +33,7 @@
 <div class="reading">
   <div class="prose">{{ .Content }}</div>
 </div>
-{{ if eq .Section "post" }}<div class="after"><a href="{{ "post/" | relURL }}">← 返回文章</a><small>{{ site.Params.article.license.default }}</small></div>{{ partial "comments/include" . }}{{ end }}</article>
-</div>
+{{ if eq .Section "post" }}<div class="after"><a href="{{ "post/" | relURL }}">← 返回文章</a><small>{{ site.Params.article.license.default }}</small></div>{{ partial "comments/include" . }}{{ end }}</div>
+</article>
 {{ if .Params.math }}{{ partial "article/components/math.html" . }}{{ end }}
 {{ end }}
