@@ -96,3 +96,7 @@ main{min-height:65vh}.intro{padding:clamp(38px,5vw,70px) 0 34px}.intro h1,.featu
 .reading .prose h4 { font-size: 17px; margin: 1.3em 0 .4em; }
 .reading .prose p { margin-block: .8em; }
 .reading .prose :is(ul,ol) { padding-inline-start: 1.5em; }
+
+.home-intro { padding-block: clamp(16px, 2vw, 24px); }
+.home-intro h1 { margin: 0; font: 600 clamp(22px, 2.2vw, 30px)/1.35 var(--serif); }
+.home-intro p { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }

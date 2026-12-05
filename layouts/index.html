@@ -1,5 +1,8 @@
 {{ define "main" }}
-<section class="intro"><h1>{{ .Title }}<span>.</span></h1><p>记录计算机网络、系统开发，以及学习中的思考。</p></section>
+<header class="home-intro">
+  <h1>{{ .Params.headline }}</h1>
+  <p>{{ .Description }}</p>
+</header>
 {{ range first 1 (where (where site.RegularPages "Section" "post") "Params.featured" true).ByDate.Reverse }}
 <a class="feature" href="{{ .RelPermalink }}">
   <div class="feature-copy"><div class="meta"><i></i>精选文章 <b>/</b> {{ delimit .Params.categories " / " }}</div>
