@@ -1,0 +1,4 @@
+{{ define "main" }}<header class="intro"><h1>搜索<span>.</span></h1></header><label for="query">搜索文章标题或正文</label>
+<input id="query" type="search" name="keyword" placeholder="输入关键词" data-index="{{ with .OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}">
+<p id="status" role="status"></p><ul id="results" class="entries"></ul><noscript>全文搜索需要 JavaScript。你也可以浏览<a href="{{ "post/" | relURL }}">文章索引</a>。</noscript>
+{{ with resources.Get "search.js" | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}

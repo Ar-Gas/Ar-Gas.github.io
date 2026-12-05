@@ -1,0 +1,1 @@
+{{ define "main" }}<header class="intro"><h1>友链<span>.</span></h1></header><ul class="entries">{{ range .Params.links }}<li><a href="{{ .website }}">{{ .title }} ↗</a></li>{{ end }}</ul>{{ end }}

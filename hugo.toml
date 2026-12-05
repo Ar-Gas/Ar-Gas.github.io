@@ -30,3 +30,6 @@ url = "https://github.com/Ar-Gas"
 
 [social.params]
 icon = "brand-github"
+[markup.tableOfContents]
+startLevel = 1
+endLevel = 3

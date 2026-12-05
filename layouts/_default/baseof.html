@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}Ar-Gas</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}Ar-Gas 的技术文章、个人日记与简历。{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "img/yamashe.png" | relURL }}">
+  {{ with resources.Get "journal.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="Ar-Gas" href="{{ .RelPermalink }}">{{ end }}
+  {{ if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap top">
+  <a class="brand" href="{{ site.Home.RelPermalink }}"><img class="brand-logo" src="{{ "img/yamashe.png" | relURL }}" width="48" height="48" alt="">Ar-Gas</a>
+  <nav aria-label="主导航">
+    {{ $page := . }}
+    {{ range slice (slice "/" "首页") (slice "/post" "文章") (slice "/diary" "日记") (slice "/page/about" "简历") }}
+      {{ $label := index . 1 }}{{ with site.GetPage (index . 0) }}<a href="{{ .RelPermalink }}" {{ if and (eq $page.Layout "resume") (eq .Layout "resume") }}aria-current="location"{{ else if eq $page . }}aria-current="page"{{ else if and (not .IsHome) (.IsAncestor $page) }}aria-current="location"{{ end }}>{{ $label }}</a>{{ end }}
+    {{ end }}
+  </nav>
+  <a class="github" href="https://github.com/Ar-Gas">GitHub ↗</a>
+</div></header>
+<main class="wrap" id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="wrap foot"><span>© {{ now.Year }} Ar-Gas</span><div><a href="{{ "archives/" | relURL }}">归档</a><a href="{{ "search/" | relURL }}">搜索</a><a href="{{ "index.xml" | relURL }}">RSS ↗</a></div></footer>
+</body></html>

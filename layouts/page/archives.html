@@ -1,0 +1,1 @@
+{{ define "main" }}<header class="intro"><h1>文章归档<span>.</span></h1></header>{{ range (where site.RegularPages "Section" "post").GroupByDate "2006" }}<h2 class="year">{{ .Key }}</h2>{{ partial "entry-list.html" .Pages }}{{ end }}{{ end }}

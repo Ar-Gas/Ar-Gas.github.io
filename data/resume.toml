@@ -1,0 +1,29 @@
+title = "Résumé"
+intro = "I work on embodied AI and AI agents, and I have experience in backend development."
+educationTitle = "Education"
+experienceTitle = "Work experience"
+awards = "Awards"
+award = "ICPC Invitational Contest · Bronze medal"
+support = "Support my work"
+coffee = "Buy me a coffee"
+
+[[education]]
+dates = "2026–2029"
+name = "BGRIMM Technology Group"
+role = "M.S. in Electronic Information (Computer Science and AI)"
+affiliate = "First year at the University of Science and Technology Beijing"
+affiliateURL = "https://www.ustb.edu.cn/"
+
+[[education]]
+logo = "tyut"
+dates = "2022–2026"
+name = "Taiyuan University of Technology"
+role = "B.S. in Software Engineering"
+url = "https://www.tyut.edu.cn/"
+
+[[experience]]
+logo = "aispeech"
+dates = "2024.07–2024.09"
+name = "AISpeech"
+role = "C++ R&D Intern · Intelligent Automotive Division"
+url = "https://www.aispeech.com/"

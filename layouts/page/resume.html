@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ $cv := site.Data.resume }}
+<article class="cv" lang="en">
+  <header class="intro cv-header">
+    <span class="meta">{{ $cv.title }}</span>
+    <h1>Ar-Gas<span>.</span></h1>
+    <p>{{ $cv.intro }}</p>
+    <div class="cv-contact"><a href="mailto:2934060590@qq.com">2934060590@qq.com</a><a href="https://github.com/Ar-Gas">GitHub ↗</a></div>
+  </header>
+  {{ range slice "education" "experience" }}
+  <section class="cv-section"><h2>{{ index $cv (printf "%sTitle" .) }}</h2><div>
+    {{ range index $cv . }}
+    <div class="cv-entry">
+      <div><span class="cv-dates">{{ .dates }}</span><h3>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3><p>{{ .role }}</p></div>
+      {{ with .logo }}<img class="org-logo org-{{ . }}" src="{{ printf "img/institutions/%s.png" . | relURL }}" alt="">{{ end }}
+      {{ $affiliateURL := .affiliateURL }}{{ with .affiliate }}<div class="cv-affiliate"><a href="{{ $affiliateURL }}">{{ . }}</a></div>{{ end }}
+    </div>
+    {{ end }}
+  </div></section>
+  {{ end }}
+  <section class="cv-section"><h2>{{ $cv.awards }}</h2><p>{{ $cv.award }}</p></section>
+  <details class="cv-support"><summary>{{ $cv.support }}</summary><a href="{{ "about/zhifu.jpg" | relURL }}">{{ $cv.coffee }}</a></details>
+</article>
+{{ end }}

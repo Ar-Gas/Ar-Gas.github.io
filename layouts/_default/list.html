@@ -1,0 +1,9 @@
+{{ define "main" }}
+<header class="intro"><h1>{{ .Title }}<span>.</span></h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
+{{ if eq .Section "post" }}<div class="filters"><span>主题</span>{{ range site.Taxonomies.categories.Alphabetical }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}</div>{{ end }}
+{{ $pager := .Paginate .Pages.ByDate.Reverse 20 }}
+{{ if eq .Kind "taxonomy" }}<ul class="entries">{{ range $pager.Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }} →</a></li>{{ end }}</ul>
+{{ else if $pager.Pages }}{{ range $pager.Pages.GroupByDate "2006" }}<h2 class="year">{{ .Key }}</h2>{{ partial "entry-list.html" .Pages }}{{ end }}
+{{ else }}<p class="empty">{{ if eq .Section "diary" }}还没有公开的日记。{{ else }}暂无内容。{{ end }}</p>{{ end }}
+{{ if gt $pager.TotalPages 1 }}<nav class="after" aria-label="分页">{{ with $pager.Prev }}<a href="{{ .URL }}">← 上一页</a>{{ end }}{{ with $pager.Next }}<a href="{{ .URL }}">下一页 →</a>{{ end }}</nav>{{ end }}
+{{ end }}
