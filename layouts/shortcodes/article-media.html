@@ -1,0 +1,17 @@
+{{- $file := .Get "src" -}}
+{{- $caption := .Get "caption" -}}
+{{- $asset := .Page.Resources.Get $file -}}
+{{- if not $asset }}{{ errorf "Missing article media %q at %s" $file .Position }}{{ end -}}
+<figure class="article-media">
+  {{- if eq $asset.MediaType.MainType "video" -}}
+    {{- $poster := .Page.Resources.Get (.Get "poster") -}}
+    {{- if not $poster }}{{ errorf "Missing video poster at %s" .Position }}{{ end -}}
+    <video controls playsinline preload="none" poster="{{ $poster.RelPermalink }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}" aria-label="{{ $caption }}">
+      <source src="{{ $asset.RelPermalink }}" type="video/mp4">
+      <a href="{{ $asset.RelPermalink }}">打开视频文件</a>
+    </video>
+  {{- else -}}
+    <a href="{{ $asset.RelPermalink }}" aria-label="查看原图：{{ $caption }}"><img loading="lazy" src="{{ $asset.RelPermalink }}" width="{{ $asset.Width }}" height="{{ $asset.Height }}" alt="{{ .Get "alt" }}"></a>
+  {{- end }}
+  <figcaption>{{ $caption }}</figcaption>
+</figure>

@@ -13,3 +13,11 @@ main{min-height:65vh}.intro{padding:clamp(38px,5vw,70px) 0 34px}.intro h1,.featu
 @media(max-width:720px){.cv-section{grid-template-columns:1fr;gap:16px}.cv-entry{gap:10px}.org-logo{width:92px;height:34px}.cv-entry h3{font-size:18px}.cv-header p{max-width:42em}}
 
 .feature-photo{display:block;align-self:center;width:100%;height:auto}.post-cover{margin:0 0 30px}.post-cover img{display:block;width:min(100%,700px);height:auto}.post-cover figcaption{margin-top:6px;color:var(--muted);font-size:13px}.post-cover figcaption a{text-decoration:underline}
+
+.prose table:not(.lntable){border-collapse:collapse}
+.prose table:not(.lntable) :is(th,td){border:1px solid #929990;padding:.5em .75em;text-align:start;vertical-align:top}
+.prose table:not(.lntable) th{background:#eaece4}
+.article-media{margin:1.4rem 0 2rem}
+.article-media :is(img,video){display:block;width:100%;height:auto;border-radius:3px}
+.article-media video{background:#171b1a}
+.article-media figcaption{margin-top:.45rem;font-size:.88rem;line-height:1.6;color:var(--muted)}
