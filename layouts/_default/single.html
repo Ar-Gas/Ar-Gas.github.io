@@ -1,21 +1,16 @@
 {{ define "main" }}
-{{ $hasToc := findRE "<li>" .TableOfContents }}
-<div id="article-start" class="article-layout{{ if $hasToc }} with-outline{{ end }}">
-{{ if $hasToc }}
-<aside class="article-toc" aria-label="本页目录">
-  <div class="outline-tools">
-    <strong>本页目录</strong>
-    <button type="button" aria-controls="article-outline" aria-expanded="true" hidden>收起</button>
-  </div>
-  <a class="outline-start" href="#article-start">↑ 回到开始</a>
-  <div id="article-outline">{{ .TableOfContents }}</div>
-</aside>
-<button class="mobile-outline-trigger" type="button" aria-haspopup="dialog" aria-controls="mobile-outline" aria-expanded="false" hidden>☰&nbsp; 目录</button>
-<dialog id="mobile-outline" aria-labelledby="mobile-outline-title">
-  <div class="drawer-tools"><strong id="mobile-outline-title">本页目录</strong><button type="button" autofocus>关闭</button></div>
-  <a class="outline-start" href="#article-start">↑ 回到开始</a>
-</dialog>
-{{ with resources.Get "article-toc.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+{{ $chapters := partial "outline-chapters.html" .Fragments.Headings }}
+<div id="article-start" class="article-layout{{ if $chapters }} with-chapters{{ end }}">
+{{ with $chapters }}
+  <nav class="chapter-rail" aria-label="文章章节">
+    <details open><summary>本文目录</summary>{{ partial "chapter-links.html" . }}</details>
+  </nav>
+  <nav class="chapter-bar" aria-label="文章章节">
+    <details><summary><span>目录</span><span class="chapter-position"></span></summary>
+      <div class="chapter-menu">{{ partial "chapter-links.html" . }}</div>
+    </details>
+  </nav>
+  {{ with resources.Get "article-toc.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
 {{ end }}
 <article class="main-article"><header class="intro"><div class="meta">{{ with .CurrentSection }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }} <b>/</b> {{ .Date.Format "2006.01.02" }}{{ if eq .Section "post" }} <b>/</b> <span>{{ if in (.Params.categories | default slice) "转载" }}转载{{ else }}作者{{ end }}：{{ .Params.author | default site.Params.author.name }}</span>{{ else }}{{ with .Params.author }} <b>/</b> <span>作者：{{ . }}</span>{{ end }}{{ end }}</div>
 <h1>{{ .Title }}</h1>{{ with .GetTerms "categories" }}<div class="filters">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}</header>
@@ -25,7 +20,6 @@
   {{ end }}
 {{ end }}
 <div class="reading">
-  {{ if $hasToc }}<a class="mobile-start" href="#article-start">↑ 回到开始</a>{{ end }}
   <div class="prose">{{ .Content }}</div>
 </div>
 {{ if eq .Section "post" }}<div class="after"><a href="{{ "post/" | relURL }}">← 返回文章</a><small>{{ site.Params.article.license.default }}</small></div>{{ partial "comments/include" . }}{{ end }}</article>

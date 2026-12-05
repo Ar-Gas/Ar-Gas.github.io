@@ -1,0 +1,12 @@
+{{/* Hugo may insert empty ancestor levels before the first real heading. */}}
+{{ $chapters := slice }}
+{{ range . }}
+  {{ if .ID }}
+    {{ $chapters = $chapters | append . }}
+  {{ else }}
+    {{ range partial "outline-chapters.html" .Headings }}
+      {{ $chapters = $chapters | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $chapters }}

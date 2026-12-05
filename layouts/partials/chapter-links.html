@@ -1,0 +1,8 @@
+{{ $chapters := . }}
+<ol class="chapters">
+  {{ range $i, $heading := $chapters }}
+    {{ $label := $heading.Title | plainify | htmlUnescape | replaceRE "^([一二三四五六七八九十百]+[、.]|[0-9]+[.、] )\\s*" "" }}
+    <li><a href="#{{ $heading.ID }}"><span class="chapter-number">{{ printf "%02d" (add $i 1) }}</span><span class="chapter-name">{{ $label }}</span></a></li>
+  {{ end }}
+</ol>
+<a class="chapter-start" href="#article-start">↑ 回到开始</a>
