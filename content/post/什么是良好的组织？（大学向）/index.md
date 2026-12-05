@@ -1,5 +1,9 @@
 ---
 title: 什么是良好的组织？（大学向）
+slug: university-student-teams
+aliases:
+  - /p/什么是良好的组织大学向/
+description: 从两年学生实验室的实践出发，讨论大学技术团队如何组织协作、培养新成员，并兼顾个人成长与集体目标。
 date: 2025-02-12T00:14:32+08:00
 lastmod: 2025-02-12T00:14:32+08:00
 cover: /img/良好组织配图.jpg

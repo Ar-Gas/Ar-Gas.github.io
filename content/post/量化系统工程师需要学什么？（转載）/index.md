@@ -1,5 +1,9 @@
 ---
 title: 量化系统工程师需要学什么？（转）
+slug: quant-systems-engineer-skills
+aliases:
+  - /p/量化系统工程师需要学什么转/
+description: 转载陈益波的量化系统开发经验，梳理 C++、Linux、网络编程、系统调优等技能，以及相关书籍与学习资料。
 date: 2023-09-25T14:32:00+08:00
 lastmod: 2023-09-25T14:32:00+08:00
 image: cover.jpg

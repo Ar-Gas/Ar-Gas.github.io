@@ -1,5 +1,9 @@
 ---
 title: CS144-计算机网络笔记（lab 0 - 4 )
+slug: cs144-networking-labs
+aliases:
+  - /p/cs144-计算机网络笔记lab-0-4/
+description: CS144 计算机网络实验笔记，记录 Linux 环境配置、字节流、流重组器以及 TCP 接收端和发送端的实现。
 date: 2024-03-30T20:20:00+08:00
 lastmod: 2024-03-30T20:20:00+08:00
 math: true
