@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Title }}的技术文章、个人日记与简历。{{ end }}">
+  <title>{{ with .Params.seoTitle }}{{ . }}{{ else }}{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with (.Params.seoDescription | default .Description) }}{{ . }}{{ else }}{{ site.Title }}的技术文章、个人日记与简历。{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "img/yamashe.png" | relURL }}">
   {{ with resources.Get "journal.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
