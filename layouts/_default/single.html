@@ -1,13 +1,14 @@
 {{ define "main" }}
-{{ if findRE "<li>" .TableOfContents }}
+{{ $hasToc := findRE "<li>" .TableOfContents }}
+<div id="article-start" class="article-layout{{ if $hasToc }} with-outline{{ end }}">
+{{ if $hasToc }}
 <aside class="article-toc" aria-label="本页目录">
-  <div class="toc-panel" id="article-outline">
+  <div class="outline-tools">
     <strong>本页目录</strong>
-    {{ .TableOfContents }}
+    <button type="button" aria-controls="article-outline" aria-expanded="true" hidden>收起</button>
   </div>
-  <button type="button" class="toc-tab" aria-controls="article-outline" aria-expanded="true" aria-label="收起目录" hidden>
-    <span aria-hidden="true">‹</span>目录
-  </button>
+  <a class="outline-start" href="#article-start">↑ 回到开始</a>
+  <div id="article-outline">{{ .TableOfContents }}</div>
 </aside>
 {{ with resources.Get "article-toc.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
 {{ end }}
@@ -19,8 +20,10 @@
   {{ end }}
 {{ end }}
 <div class="reading">
+  {{ if $hasToc }}<a class="mobile-start" href="#article-start">↑ 回到开始</a>{{ end }}
   <div class="prose">{{ .Content }}</div>
 </div>
 {{ if eq .Section "post" }}<div class="after"><a href="{{ "post/" | relURL }}">← 返回文章</a><small>{{ site.Params.article.license.default }}</small></div>{{ partial "comments/include" . }}{{ end }}</article>
+</div>
 {{ if .Params.math }}{{ partial "article/components/math.html" . }}{{ end }}
 {{ end }}
