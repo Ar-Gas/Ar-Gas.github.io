@@ -1,12 +1,21 @@
 const rail = document.querySelector('.chapter-rail');
 const bar = document.querySelector('.chapter-bar');
-const sidebar = rail.closest('.article-sidebar');
+const chapterList = rail.querySelector('.chapters');
 const menu = bar.querySelector('details');
 const links = [...rail.querySelectorAll('.chapters a')];
 const mobileLinks = [...bar.querySelectorAll('.chapters a')];
 const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
 const position = bar.querySelector('.chapter-position');
 let current = -1;
+
+function revealChapter() {
+  if (current < 0 || !chapterList.clientHeight) return;
+  const bounds = chapterList.getBoundingClientRect();
+  const link = links[current].getBoundingClientRect();
+  if (link.top < bounds.top || link.bottom > bounds.bottom) {
+    chapterList.scrollTop += link.top - bounds.top - (bounds.height - link.height) / 2;
+  }
+}
 
 function updateChapter() {
   const reading = headings[0] && headings[0].getBoundingClientRect().top <= 65;
@@ -25,6 +34,7 @@ function updateChapter() {
   current = next;
   links[next].setAttribute('aria-current', 'location');
   mobileLinks[next].setAttribute('aria-current', 'location');
+  revealChapter();
   position.textContent = [...links[next].children].map(part => part.textContent.trim()).join('　');
 }
 
@@ -55,10 +65,10 @@ document.addEventListener('keydown', event => {
   }
 });
 const geometry = new ResizeObserver(() => {
-  sidebar.style.setProperty('--rail-top', Math.min(16, innerHeight - sidebar.offsetHeight - 16) + 'px');
   schedule();
+  revealChapter();
 });
-geometry.observe(sidebar);
+geometry.observe(chapterList);
 geometry.observe(document.querySelector('.main-article'));
 window.addEventListener('scroll', schedule, {passive: true});
 window.addEventListener('resize', schedule);

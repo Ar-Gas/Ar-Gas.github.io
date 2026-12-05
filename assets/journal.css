@@ -75,9 +75,16 @@ main{min-height:65vh}.intro{padding:clamp(38px,5vw,70px) 0 34px}.intro h1,.featu
   .article-heading { grid-column: 1/-1; padding-block: clamp(2.5rem,5vw,5rem); }
   .article-layout > .main-article { grid-column: 2; grid-row: 2; width: 100%; }
   .article-sidebar, .article-facts { grid-row: 2; align-self: start; justify-self: center; width: min(13rem,calc(100% - 2rem)); }
-  .article-sidebar { grid-column: 1; position: sticky; top: var(--rail-top,1rem); }
+  .article-sidebar { grid-column: 1; position: sticky; top: 1rem; }
   .article-facts { grid-column: 3; }
   .chapter-rail { border-top: 1px solid var(--ink); }
+  .chapter-rail .chapters {
+    max-height: calc(100vh - 8rem);
+    max-height: calc(100dvh - 8rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
 }
 @media (max-width: 899px) {
   .article-sidebar { display: none; }
