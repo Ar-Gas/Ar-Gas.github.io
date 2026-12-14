@@ -9,6 +9,9 @@ image: sesame-cover.gif
 coverAlt: Sesame 桌面四足机器狗
 coverSource: https://github.com/dorianborian/sesame-robot
 categories: [机器人]
+series: [diy-quadruped-robot]
+seriesOrder: 1
+seriesTitle: 入门与采购
 slug: diy-quadruped-robot-parts
 ---
 

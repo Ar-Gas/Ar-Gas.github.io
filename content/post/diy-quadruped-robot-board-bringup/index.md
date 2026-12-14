@@ -6,6 +6,9 @@ description: 记录 ESP32-S3-DevKitC-1 开箱串口验机、改用双硬件 I²C
 image: robo-eyes-preview.png
 coverAlt: Sesame-S3 0.96 寸 OLED 矢量动态眼效果图
 categories: [机器人]
+series: [diy-quadruped-robot]
+seriesOrder: 2
+seriesTitle: 主板验证与固件烧录
 slug: diy-quadruped-robot-board-bringup
 ---
 > **写在前面**：上一篇[《入门与采购篇》](/p/diy-quadruped-robot-parts/)理清了方案与采购清单，这几天核心电子件（ESP32-S3-DevKitC-1、PCA9685、0.96" OLED、UBEC-5V7A 降压模块等）陆续到货了。

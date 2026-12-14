@@ -1,0 +1,21 @@
+{{ range .GetTerms "series" }}
+  {{ $series := . }}
+  {{ $parts := sort .Pages "Params.seriesOrder" }}
+  {{ range $i, $part := $parts }}
+    {{ if eq $part.RelPermalink $.RelPermalink }}
+      <nav class="series-nav" aria-label="{{ $series.Title }}">
+        <a class="series-index" href="{{ $series.RelPermalink }}">系列目录 · {{ $series.Title }}</a>
+        {{ if gt $i 0 }}
+          {{ with index $parts (sub $i 1) }}
+            <a rel="prev" href="{{ .RelPermalink }}"><span>← 上一篇</span>{{ .Params.seriesTitle | default .Title }}</a>
+          {{ end }}
+        {{ end }}
+        {{ if lt (add $i 1) (len $parts) }}
+          {{ with index $parts (add $i 1) }}
+            <a rel="next" href="{{ .RelPermalink }}"><span>下一篇 →</span>{{ .Params.seriesTitle | default .Title }}</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    {{ end }}
+  {{ end }}
+{{ end }}

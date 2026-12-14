@@ -6,6 +6,9 @@ description: 记录 14500+WAGO+UBEC-5V7A 免焊供电搭建、用 ESP32 GPIO4 �
 image: sesame-s3-wiring-overview.jpg
 coverAlt: Sesame-S3 整机免焊接线全景图
 categories: [机器人]
+series: [diy-quadruped-robot]
+seriesOrder: 4
+seriesTitle: 整机组装、调试与脱机运行
 slug: diy-quadruped-robot-assembly-bringup
 ---
 > **写在前面**：前三篇我们依次完成了[《入门与采购篇》](/p/diy-quadruped-robot-parts/)、[《主板验证与烧录篇》](/p/diy-quadruped-robot-board-bringup/)和[《3D 打印实战篇》](/p/diy-quadruped-robot-3d-printing/)。

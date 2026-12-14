@@ -2,7 +2,9 @@
 {{ $chapters := partial "outline-chapters.html" .Fragments.Headings }}
 <article id="article-start" class="article-layout{{ if $chapters }} with-chapters{{ end }}">
 <header class="intro article-heading">
-<h1>{{ .Title }}</h1>{{ with .GetTerms "categories" }}<div class="filters">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}</header>
+<h1>{{ .Title }}</h1>{{ with .GetTerms "categories" }}<div class="filters">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}
+{{ range .GetTerms "series" }}<a class="series-link" href="{{ .RelPermalink }}">{{ .Title }} · 第 {{ $.Params.seriesOrder }} 篇 / 共 {{ len .Pages }} 篇</a>{{ end }}
+</header>
 <dl class="article-facts">
     {{ if or (eq .Section "post") .Params.author }}
       <div><dt>{{ if in (.Params.categories | default slice) "转载" }}转载{{ else }}作者{{ end }}</dt><dd>{{ .Params.author | default site.Params.author.name }}</dd></div>
@@ -31,6 +33,7 @@
 <div class="reading">
   <div class="prose">{{ .Content }}</div>
 </div>
+{{ partial "series-nav.html" . }}
 {{ if eq .Section "post" }}<div class="after"><a href="{{ "post/" | relURL }}">← 返回文章</a><small>{{ site.Params.article.license.default }}</small></div>{{ partial "comments/include" . }}{{ end }}</div>
 </article>
 {{ if .Params.math }}{{ partial "article/components/math.html" . }}{{ end }}

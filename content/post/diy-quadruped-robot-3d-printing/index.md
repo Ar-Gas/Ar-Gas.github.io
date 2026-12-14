@@ -6,6 +6,9 @@ description: 使用拓竹 Bambu Lab X2D 打印 Sesame-S3 核心 10 件结构件�
 image: print-9parts-finished.jpg
 coverAlt: 拓竹 X2D 纹理 PEI 热床上完美出炉的 9 件四足与底盖
 categories: [机器人]
+series: [diy-quadruped-robot]
+seriesOrder: 3
+seriesTitle: 3D 打印实战
 slug: diy-quadruped-robot-3d-printing
 ---
 > **写在前面**：前两篇我们完成了[《入门与采购篇》](/p/diy-quadruped-robot-parts/)和[《主板验证与烧录篇》](/p/diy-quadruped-robot-board-bringup/)，这只四足机器狗的“大脑、眼睛、神经与遥控器”已经全部在桌面上点亮跑通。
